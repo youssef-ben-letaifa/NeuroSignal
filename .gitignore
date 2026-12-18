@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage*
+.ruff_cache/
+.mypy_cache/
+desktop.ini
+build/
+dist/
+*.egg-info/
+
+# EEG and model assets are local research data and must not enter Git.
+data/raw/chbmit_subset/
+data/checkpoints/
+data/cache/
+data/processed/
+data/experiments/
+reports/generated/

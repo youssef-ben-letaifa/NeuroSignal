@@ -1,0 +1,1134 @@
+{
+  "dataset_version": "1.0.0",
+  "case_summaries_expected": 24,
+  "case_summaries_found": 24,
+  "records_count": 686,
+  "records_with_seizures_count": 141,
+  "summary_record_count": 676,
+  "summary_event_file_count": 141,
+  "summary_event_count": 197,
+  "records_not_in_case_summaries": [
+    "chb24/chb24_02.edf",
+    "chb24/chb24_05.edf",
+    "chb24/chb24_08.edf",
+    "chb24/chb24_10.edf",
+    "chb24/chb24_12.edf",
+    "chb24/chb24_16.edf",
+    "chb24/chb24_18.edf",
+    "chb24/chb24_19.edf",
+    "chb24/chb24_20.edf",
+    "chb24/chb24_22.edf"
+  ],
+  "seizure_index_only": [
+    "chb07/chb07_18.edf"
+  ],
+  "summary_seizure_only": [
+    "chb07/chb07_19.edf"
+  ],
+  "subject_info_nonempty_lines": 24,
+  "case_summaries": [
+    "chb01/chb01-summary.txt",
+    "chb02/chb02-summary.txt",
+    "chb03/chb03-summary.txt",
+    "chb04/chb04-summary.txt",
+    "chb05/chb05-summary.txt",
+    "chb06/chb06-summary.txt",
+    "chb07/chb07-summary.txt",
+    "chb08/chb08-summary.txt",
+    "chb09/chb09-summary.txt",
+    "chb10/chb10-summary.txt",
+    "chb11/chb11-summary.txt",
+    "chb12/chb12-summary.txt",
+    "chb13/chb13-summary.txt",
+    "chb14/chb14-summary.txt",
+    "chb15/chb15-summary.txt",
+    "chb16/chb16-summary.txt",
+    "chb17/chb17-summary.txt",
+    "chb18/chb18-summary.txt",
+    "chb19/chb19-summary.txt",
+    "chb20/chb20-summary.txt",
+    "chb21/chb21-summary.txt",
+    "chb22/chb22-summary.txt",
+    "chb23/chb23-summary.txt",
+    "chb24/chb24-summary.txt"
+  ],
+  "seizure_events_by_file": {
+    "chb01/chb01_03.edf": [
+      {
+        "start": 2996,
+        "end": 3036
+      }
+    ],
+    "chb01/chb01_04.edf": [
+      {
+        "start": 1467,
+        "end": 1494
+      }
+    ],
+    "chb01/chb01_15.edf": [
+      {
+        "start": 1732,
+        "end": 1772
+      }
+    ],
+    "chb01/chb01_16.edf": [
+      {
+        "start": 1015,
+        "end": 1066
+      }
+    ],
+    "chb01/chb01_18.edf": [
+      {
+        "start": 1720,
+        "end": 1810
+      }
+    ],
+    "chb01/chb01_21.edf": [
+      {
+        "start": 327,
+        "end": 420
+      }
+    ],
+    "chb01/chb01_26.edf": [
+      {
+        "start": 1862,
+        "end": 1963
+      }
+    ],
+    "chb02/chb02_16+.edf": [
+      {
+        "start": 2972,
+        "end": 3053
+      }
+    ],
+    "chb02/chb02_16.edf": [
+      {
+        "start": 130,
+        "end": 212
+      }
+    ],
+    "chb02/chb02_19.edf": [
+      {
+        "start": 3369,
+        "end": 3378
+      }
+    ],
+    "chb03/chb03_01.edf": [
+      {
+        "start": 362,
+        "end": 414
+      }
+    ],
+    "chb03/chb03_02.edf": [
+      {
+        "start": 731,
+        "end": 796
+      }
+    ],
+    "chb03/chb03_03.edf": [
+      {
+        "start": 432,
+        "end": 501
+      }
+    ],
+    "chb03/chb03_04.edf": [
+      {
+        "start": 2162,
+        "end": 2214
+      }
+    ],
+    "chb03/chb03_34.edf": [
+      {
+        "start": 1982,
+        "end": 2029
+      }
+    ],
+    "chb03/chb03_35.edf": [
+      {
+        "start": 2592,
+        "end": 2656
+      }
+    ],
+    "chb03/chb03_36.edf": [
+      {
+        "start": 1725,
+        "end": 1778
+      }
+    ],
+    "chb04/chb04_05.edf": [
+      {
+        "start": 7804,
+        "end": 7853
+      }
+    ],
+    "chb04/chb04_08.edf": [
+      {
+        "start": 6446,
+        "end": 6557
+      }
+    ],
+    "chb04/chb04_28.edf": [
+      {
+        "start": 1679,
+        "end": 1781
+      },
+      {
+        "start": 3782,
+        "end": 3898
+      }
+    ],
+    "chb05/chb05_06.edf": [
+      {
+        "start": 417,
+        "end": 532
+      }
+    ],
+    "chb05/chb05_13.edf": [
+      {
+        "start": 1086,
+        "end": 1196
+      }
+    ],
+    "chb05/chb05_16.edf": [
+      {
+        "start": 2317,
+        "end": 2413
+      }
+    ],
+    "chb05/chb05_17.edf": [
+      {
+        "start": 2451,
+        "end": 2571
+      }
+    ],
+    "chb05/chb05_22.edf": [
+      {
+        "start": 2348,
+        "end": 2465
+      }
+    ],
+    "chb06/chb06_01.edf": [
+      {
+        "start": 1724,
+        "end": 1738
+      },
+      {
+        "start": 7461,
+        "end": 7476
+      },
+      {
+        "start": 13525,
+        "end": 13540
+      }
+    ],
+    "chb06/chb06_04.edf": [
+      {
+        "start": 327,
+        "end": 347
+      },
+      {
+        "start": 6211,
+        "end": 6231
+      }
+    ],
+    "chb06/chb06_09.edf": [
+      {
+        "start": 12500,
+        "end": 12516
+      }
+    ],
+    "chb06/chb06_10.edf": [
+      {
+        "start": 10833,
+        "end": 10845
+      }
+    ],
+    "chb06/chb06_13.edf": [
+      {
+        "start": 506,
+        "end": 519
+      }
+    ],
+    "chb06/chb06_18.edf": [
+      {
+        "start": 7799,
+        "end": 7811
+      }
+    ],
+    "chb06/chb06_24.edf": [
+      {
+        "start": 9387,
+        "end": 9403
+      }
+    ],
+    "chb07/chb07_12.edf": [
+      {
+        "start": 4920,
+        "end": 5006
+      }
+    ],
+    "chb07/chb07_13.edf": [
+      {
+        "start": 3285,
+        "end": 3381
+      }
+    ],
+    "chb07/chb07_19.edf": [
+      {
+        "start": 13688,
+        "end": 13831
+      }
+    ],
+    "chb08/chb08_02.edf": [
+      {
+        "start": 2670,
+        "end": 2841
+      }
+    ],
+    "chb08/chb08_05.edf": [
+      {
+        "start": 2856,
+        "end": 3046
+      }
+    ],
+    "chb08/chb08_11.edf": [
+      {
+        "start": 2988,
+        "end": 3122
+      }
+    ],
+    "chb08/chb08_13.edf": [
+      {
+        "start": 2417,
+        "end": 2577
+      }
+    ],
+    "chb08/chb08_21.edf": [
+      {
+        "start": 2083,
+        "end": 2347
+      }
+    ],
+    "chb09/chb09_06.edf": [
+      {
+        "start": 12231,
+        "end": 12295
+      }
+    ],
+    "chb09/chb09_08.edf": [
+      {
+        "start": 2951,
+        "end": 9267
+      }
+    ],
+    "chb09/chb09_19.edf": [
+      {
+        "start": 5299,
+        "end": 5361
+      }
+    ],
+    "chb10/chb10_12.edf": [
+      {
+        "start": 6313,
+        "end": 6348
+      }
+    ],
+    "chb10/chb10_20.edf": [
+      {
+        "start": 6888,
+        "end": 6958
+      }
+    ],
+    "chb10/chb10_27.edf": [
+      {
+        "start": 2382,
+        "end": 2447
+      }
+    ],
+    "chb10/chb10_30.edf": [
+      {
+        "start": 3021,
+        "end": 3079
+      }
+    ],
+    "chb10/chb10_31.edf": [
+      {
+        "start": 3801,
+        "end": 3877
+      }
+    ],
+    "chb10/chb10_38.edf": [
+      {
+        "start": 4618,
+        "end": 4707
+      }
+    ],
+    "chb10/chb10_89.edf": [
+      {
+        "start": 1383,
+        "end": 1437
+      }
+    ],
+    "chb11/chb11_82.edf": [
+      {
+        "start": 298,
+        "end": 320
+      }
+    ],
+    "chb11/chb11_92.edf": [
+      {
+        "start": 2695,
+        "end": 2727
+      }
+    ],
+    "chb11/chb11_99.edf": [
+      {
+        "start": 1454,
+        "end": 2206
+      }
+    ],
+    "chb12/chb12_06.edf": [
+      {
+        "start": 1665,
+        "end": 1726
+      },
+      {
+        "start": 3415,
+        "end": 3447
+      }
+    ],
+    "chb12/chb12_08.edf": [
+      {
+        "start": 1426,
+        "end": 1439
+      },
+      {
+        "start": 1591,
+        "end": 1614
+      },
+      {
+        "start": 1957,
+        "end": 1977
+      },
+      {
+        "start": 2798,
+        "end": 2824
+      }
+    ],
+    "chb12/chb12_09.edf": [
+      {
+        "start": 3082,
+        "end": 3114
+      },
+      {
+        "start": 3503,
+        "end": 3535
+      }
+    ],
+    "chb12/chb12_10.edf": [
+      {
+        "start": 593,
+        "end": 625
+      },
+      {
+        "start": 811,
+        "end": 856
+      }
+    ],
+    "chb12/chb12_11.edf": [
+      {
+        "start": 1085,
+        "end": 1122
+      }
+    ],
+    "chb12/chb12_23.edf": [
+      {
+        "start": 253,
+        "end": 333
+      },
+      {
+        "start": 425,
+        "end": 522
+      },
+      {
+        "start": 630,
+        "end": 670
+      }
+    ],
+    "chb12/chb12_27.edf": [
+      {
+        "start": 916,
+        "end": 951
+      },
+      {
+        "start": 1097,
+        "end": 1124
+      },
+      {
+        "start": 1728,
+        "end": 1753
+      },
+      {
+        "start": 1921,
+        "end": 1963
+      },
+      {
+        "start": 2388,
+        "end": 2440
+      },
+      {
+        "start": 2621,
+        "end": 2669
+      }
+    ],
+    "chb12/chb12_28.edf": [
+      {
+        "start": 181,
+        "end": 215
+      }
+    ],
+    "chb12/chb12_29.edf": [
+      {
+        "start": 107,
+        "end": 146
+      },
+      {
+        "start": 554,
+        "end": 592
+      },
+      {
+        "start": 1163,
+        "end": 1199
+      },
+      {
+        "start": 1401,
+        "end": 1447
+      },
+      {
+        "start": 1884,
+        "end": 1921
+      },
+      {
+        "start": 3557,
+        "end": 3584
+      }
+    ],
+    "chb12/chb12_33.edf": [
+      {
+        "start": 2185,
+        "end": 2206
+      },
+      {
+        "start": 2427,
+        "end": 2450
+      }
+    ],
+    "chb12/chb12_36.edf": [
+      {
+        "start": 653,
+        "end": 680
+      }
+    ],
+    "chb12/chb12_38.edf": [
+      {
+        "start": 1548,
+        "end": 1573
+      },
+      {
+        "start": 2798,
+        "end": 2821
+      },
+      {
+        "start": 2966,
+        "end": 3009
+      },
+      {
+        "start": 3146,
+        "end": 3201
+      },
+      {
+        "start": 3364,
+        "end": 3410
+      }
+    ],
+    "chb12/chb12_42.edf": [
+      {
+        "start": 699,
+        "end": 750
+      },
+      {
+        "start": 945,
+        "end": 973
+      },
+      {
+        "start": 1170,
+        "end": 1199
+      },
+      {
+        "start": 1676,
+        "end": 1701
+      },
+      {
+        "start": 2213,
+        "end": 2236
+      }
+    ],
+    "chb13/chb13_19.edf": [
+      {
+        "start": 2077,
+        "end": 2121
+      }
+    ],
+    "chb13/chb13_21.edf": [
+      {
+        "start": 934,
+        "end": 1004
+      }
+    ],
+    "chb13/chb13_40.edf": [
+      {
+        "start": 142,
+        "end": 173
+      },
+      {
+        "start": 530,
+        "end": 594
+      }
+    ],
+    "chb13/chb13_55.edf": [
+      {
+        "start": 458,
+        "end": 478
+      },
+      {
+        "start": 2436,
+        "end": 2454
+      }
+    ],
+    "chb13/chb13_58.edf": [
+      {
+        "start": 2474,
+        "end": 2491
+      }
+    ],
+    "chb13/chb13_59.edf": [
+      {
+        "start": 3339,
+        "end": 3401
+      }
+    ],
+    "chb13/chb13_60.edf": [
+      {
+        "start": 638,
+        "end": 660
+      }
+    ],
+    "chb13/chb13_62.edf": [
+      {
+        "start": 851,
+        "end": 916
+      },
+      {
+        "start": 1626,
+        "end": 1691
+      },
+      {
+        "start": 2664,
+        "end": 2721
+      }
+    ],
+    "chb14/chb14_03.edf": [
+      {
+        "start": 1986,
+        "end": 2000
+      }
+    ],
+    "chb14/chb14_04.edf": [
+      {
+        "start": 1372,
+        "end": 1392
+      },
+      {
+        "start": 2817,
+        "end": 2839
+      }
+    ],
+    "chb14/chb14_06.edf": [
+      {
+        "start": 1911,
+        "end": 1925
+      }
+    ],
+    "chb14/chb14_11.edf": [
+      {
+        "start": 1838,
+        "end": 1879
+      }
+    ],
+    "chb14/chb14_17.edf": [
+      {
+        "start": 3239,
+        "end": 3259
+      }
+    ],
+    "chb14/chb14_18.edf": [
+      {
+        "start": 1039,
+        "end": 1061
+      }
+    ],
+    "chb14/chb14_27.edf": [
+      {
+        "start": 2833,
+        "end": 2849
+      }
+    ],
+    "chb15/chb15_06.edf": [
+      {
+        "start": 272,
+        "end": 397
+      }
+    ],
+    "chb15/chb15_10.edf": [
+      {
+        "start": 1082,
+        "end": 1113
+      }
+    ],
+    "chb15/chb15_15.edf": [
+      {
+        "start": 1591,
+        "end": 1748
+      }
+    ],
+    "chb15/chb15_17.edf": [
+      {
+        "start": 1925,
+        "end": 1960
+      }
+    ],
+    "chb15/chb15_20.edf": [
+      {
+        "start": 607,
+        "end": 662
+      }
+    ],
+    "chb15/chb15_22.edf": [
+      {
+        "start": 760,
+        "end": 965
+      }
+    ],
+    "chb15/chb15_28.edf": [
+      {
+        "start": 876,
+        "end": 1066
+      }
+    ],
+    "chb15/chb15_31.edf": [
+      {
+        "start": 1751,
+        "end": 1871
+      }
+    ],
+    "chb15/chb15_40.edf": [
+      {
+        "start": 834,
+        "end": 894
+      },
+      {
+        "start": 2378,
+        "end": 2497
+      },
+      {
+        "start": 3362,
+        "end": 3425
+      }
+    ],
+    "chb15/chb15_46.edf": [
+      {
+        "start": 3322,
+        "end": 3429
+      }
+    ],
+    "chb15/chb15_49.edf": [
+      {
+        "start": 1108,
+        "end": 1248
+      }
+    ],
+    "chb15/chb15_52.edf": [
+      {
+        "start": 778,
+        "end": 849
+      }
+    ],
+    "chb15/chb15_54.edf": [
+      {
+        "start": 263,
+        "end": 318
+      },
+      {
+        "start": 843,
+        "end": 1020
+      },
+      {
+        "start": 1524,
+        "end": 1595
+      },
+      {
+        "start": 2179,
+        "end": 2250
+      },
+      {
+        "start": 3428,
+        "end": 3460
+      }
+    ],
+    "chb15/chb15_62.edf": [
+      {
+        "start": 751,
+        "end": 859
+      }
+    ],
+    "chb16/chb16_10.edf": [
+      {
+        "start": 2290,
+        "end": 2299
+      }
+    ],
+    "chb16/chb16_11.edf": [
+      {
+        "start": 1120,
+        "end": 1129
+      }
+    ],
+    "chb16/chb16_14.edf": [
+      {
+        "start": 1854,
+        "end": 1868
+      }
+    ],
+    "chb16/chb16_16.edf": [
+      {
+        "start": 1214,
+        "end": 1220
+      }
+    ],
+    "chb16/chb16_17.edf": [
+      {
+        "start": 227,
+        "end": 236
+      },
+      {
+        "start": 1694,
+        "end": 1700
+      },
+      {
+        "start": 2162,
+        "end": 2170
+      },
+      {
+        "start": 3290,
+        "end": 3298
+      }
+    ],
+    "chb16/chb16_18.edf": [
+      {
+        "start": 627,
+        "end": 635
+      },
+      {
+        "start": 1909,
+        "end": 1916
+      }
+    ],
+    "chb17/chb17a_03.edf": [
+      {
+        "start": 2282,
+        "end": 2372
+      }
+    ],
+    "chb17/chb17a_04.edf": [
+      {
+        "start": 3025,
+        "end": 3140
+      }
+    ],
+    "chb17/chb17b_63.edf": [
+      {
+        "start": 3136,
+        "end": 3224
+      }
+    ],
+    "chb18/chb18_29.edf": [
+      {
+        "start": 3477,
+        "end": 3527
+      }
+    ],
+    "chb18/chb18_30.edf": [
+      {
+        "start": 541,
+        "end": 571
+      }
+    ],
+    "chb18/chb18_31.edf": [
+      {
+        "start": 2087,
+        "end": 2155
+      }
+    ],
+    "chb18/chb18_32.edf": [
+      {
+        "start": 1908,
+        "end": 1963
+      }
+    ],
+    "chb18/chb18_35.edf": [
+      {
+        "start": 2196,
+        "end": 2264
+      }
+    ],
+    "chb18/chb18_36.edf": [
+      {
+        "start": 463,
+        "end": 509
+      }
+    ],
+    "chb19/chb19_28.edf": [
+      {
+        "start": 299,
+        "end": 377
+      }
+    ],
+    "chb19/chb19_29.edf": [
+      {
+        "start": 2964,
+        "end": 3041
+      }
+    ],
+    "chb19/chb19_30.edf": [
+      {
+        "start": 3159,
+        "end": 3240
+      }
+    ],
+    "chb20/chb20_12.edf": [
+      {
+        "start": 94,
+        "end": 123
+      }
+    ],
+    "chb20/chb20_13.edf": [
+      {
+        "start": 1440,
+        "end": 1470
+      },
+      {
+        "start": 2498,
+        "end": 2537
+      }
+    ],
+    "chb20/chb20_14.edf": [
+      {
+        "start": 1971,
+        "end": 2009
+      }
+    ],
+    "chb20/chb20_15.edf": [
+      {
+        "start": 390,
+        "end": 425
+      },
+      {
+        "start": 1689,
+        "end": 1738
+      }
+    ],
+    "chb20/chb20_16.edf": [
+      {
+        "start": 2226,
+        "end": 2261
+      }
+    ],
+    "chb20/chb20_68.edf": [
+      {
+        "start": 1393,
+        "end": 1432
+      }
+    ],
+    "chb21/chb21_19.edf": [
+      {
+        "start": 1288,
+        "end": 1344
+      }
+    ],
+    "chb21/chb21_20.edf": [
+      {
+        "start": 2627,
+        "end": 2677
+      }
+    ],
+    "chb21/chb21_21.edf": [
+      {
+        "start": 2003,
+        "end": 2084
+      }
+    ],
+    "chb21/chb21_22.edf": [
+      {
+        "start": 2553,
+        "end": 2565
+      }
+    ],
+    "chb22/chb22_20.edf": [
+      {
+        "start": 3367,
+        "end": 3425
+      }
+    ],
+    "chb22/chb22_25.edf": [
+      {
+        "start": 3139,
+        "end": 3213
+      }
+    ],
+    "chb22/chb22_38.edf": [
+      {
+        "start": 1263,
+        "end": 1335
+      }
+    ],
+    "chb23/chb23_06.edf": [
+      {
+        "start": 3962,
+        "end": 4075
+      }
+    ],
+    "chb23/chb23_08.edf": [
+      {
+        "start": 325,
+        "end": 345
+      },
+      {
+        "start": 5104,
+        "end": 5151
+      }
+    ],
+    "chb23/chb23_09.edf": [
+      {
+        "start": 2589,
+        "end": 2660
+      },
+      {
+        "start": 6885,
+        "end": 6947
+      },
+      {
+        "start": 8505,
+        "end": 8532
+      },
+      {
+        "start": 9580,
+        "end": 9664
+      }
+    ],
+    "chb24/chb24_01.edf": [
+      {
+        "start": 480,
+        "end": 505
+      },
+      {
+        "start": 2451,
+        "end": 2476
+      }
+    ],
+    "chb24/chb24_03.edf": [
+      {
+        "start": 231,
+        "end": 260
+      },
+      {
+        "start": 2883,
+        "end": 2908
+      }
+    ],
+    "chb24/chb24_04.edf": [
+      {
+        "start": 1088,
+        "end": 1120
+      },
+      {
+        "start": 1411,
+        "end": 1438
+      },
+      {
+        "start": 1745,
+        "end": 1764
+      }
+    ],
+    "chb24/chb24_06.edf": [
+      {
+        "start": 1229,
+        "end": 1253
+      }
+    ],
+    "chb24/chb24_07.edf": [
+      {
+        "start": 38,
+        "end": 60
+      }
+    ],
+    "chb24/chb24_09.edf": [
+      {
+        "start": 1745,
+        "end": 1764
+      }
+    ],
+    "chb24/chb24_11.edf": [
+      {
+        "start": 3527,
+        "end": 3597
+      }
+    ],
+    "chb24/chb24_13.edf": [
+      {
+        "start": 3288,
+        "end": 3304
+      }
+    ],
+    "chb24/chb24_14.edf": [
+      {
+        "start": 1939,
+        "end": 1966
+      }
+    ],
+    "chb24/chb24_15.edf": [
+      {
+        "start": 3552,
+        "end": 3569
+      }
+    ],
+    "chb24/chb24_17.edf": [
+      {
+        "start": 3515,
+        "end": 3581
+      }
+    ],
+    "chb24/chb24_21.edf": [
+      {
+        "start": 2804,
+        "end": 2872
+      }
+    ]
+  },
+  "warnings": [
+    "RECORDS vs summary file mismatch: 10 index-only, 0 summary-only",
+    "Seizure index vs summary mismatch: 1 index-only, 1 summary-only",
+    "Expected 664 RECORDS entries per PhysioNet description, found 686",
+    "Expected 129 seizure EDFs per PhysioNet description, found 141",
+    "Expected 198 intervals per current PhysioNet description, found 197"
+  ]
+}

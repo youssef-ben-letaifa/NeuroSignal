@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use NeuroSignal, cite this software and the source dataset and model papers."
+title: "NeuroSignal: reproducible scalp EEG seizure-event detection research software"
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+authors:
+  - name: "NeuroSignal project contributors"
+abstract: >-
+  Local research software for EDF ingestion, transparent preprocessing,
+  pretrained EEG representation evaluation, and patient-grouped seizure-event
+  detection experiments. It is not a clinical diagnostic or alarm system.
+keywords:
+  - EEG
+  - seizure-event detection
+  - CHB-MIT
+  - reproducible research

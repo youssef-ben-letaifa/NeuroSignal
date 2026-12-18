@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "model_id": "braindecode/epint-pretrained",
+  "checkpoint_dir": "data/checkpoints/epint-pretrained",
+  "weight_files": [
+    {
+      "path": "model.safetensors",
+      "size_bytes": 76789328,
+      "sha256": "a9550cc54c2d0f8d103610db529a1046e91f056a5e3b10b3d33ec622ed6b4a5b"
+    }
+  ],
+  "edf_path": "data/raw/chbmit_subset/chb02/chb02_16.edf",
+  "edf_sha256": "b50345b4b7d35d2735e3d2fc5f7df3e39a60916a881a11f2cd40337e529ea3fa",
+  "sample_start_sec": 130.0,
+  "sample_rate_hz": 256.0,
+  "input_shape": [
+    1,
+    23,
+    3072
+  ],
+  "input_units": "microvolts",
+  "feature_shape": [
+    1,
+    512
+  ],
+  "finite_features": true,
+  "inference_seconds": 0.8184840999892913,
+  "device": "cpu",
+  "python": "3.11.9",
+  "torch": "2.16.0+cpu",
+  "mne": "1.13.2",
+  "braindecode": "2.1.0"
+}
