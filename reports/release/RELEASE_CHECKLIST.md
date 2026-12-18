@@ -31,7 +31,7 @@ Checklist date: 2026-12-18
 - [x] `pytest`, `ruff check .`, and `compileall` pass on current tree.
 - [x] Local Streamlit UI (`neurosignal/app.py`) tested and carries research-only / non-clinical notice.
 - [x] Programmatic verification and artifact cross-checks completed in `reports/release/INDEPENDENT_VERIFICATION_REPORT.md` (external subagent review blocked by platform `429` quota limit).
-- [x] Comprehensive LaTeX technical & mathematical report (`paper/neurosignal_report.tex`) and `10` verified figures (`paper/figures/*.png`) complete.
+- [x] Comprehensive LaTeX technical & mathematical report (`paper/neurosignal_report.tex`) and `11` verified figures (`paper/figures/*.png`) complete.
 - [x] Local Git initial commit created on `main` (no remote configured or pushed).
 
 ## Licensing and publication boundaries

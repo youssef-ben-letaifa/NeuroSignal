@@ -71,7 +71,16 @@ NeuroSignal separates dataset acquisition, EDF inspection, signal filtering, win
 \section{Neurophysiology, Montage Geometry, and EDF Physics}
 \label{sec:physics}
 
-\subsection{Longitudinal Bipolar Montage and Volume Conduction}
+\subsection{Cortical Volume Conduction, Hardware Acquisition, and Bipolar Montage}
+
+Synchronized postsynaptic currents in aligned cortical pyramidal neurons create macroscopic current dipoles whose electric fields propagate through cerebrospinal fluid (CSF), meninges, low-conductivity skull diplo\"{e}, and scalp tissue before reaching surface electrodes (Figure~\ref{fig:neurobiology}). Skull resistivity spatially low-pass filters cortical potentials, while a clinical 10--20 scalp cap routes shielded leads into a differential amplifier and 16-bit analog-to-digital converter (ADC) sampled at $256\,\mathrm{Hz}$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/neurobiology_and_acquisition.png}
+  \caption{\textbf{Biophysical volume conduction and clinical scalp EEG acquisition.} (A) Cortical pyramidal neuron dipole potentials propagating through meninges, CSF, skull diplo\"{e}, and scalp to conductive-gel gold-cup electrodes wired to a differential amplifier ($V_{A\text{-}B}=V_A-V_B$). (B) Clinical pediatric 10--20 scalp cap, multi-channel lead bundle, and 16-bit ADC headbox ($256\,\mathrm{Hz}$, $\mu\mathrm{V}$).}
+  \label{fig:neurobiology}
+\end{figure}
 
 Standard referential EEG measures the potential $V_i(t) - V_{\mathrm{ref}}(t)$ at scalp site $i$ relative to a common reference. By contrast, CHB-MIT recordings predominantly employ a \emph{longitudinal bipolar} (``double banana'') montage, storing potential differences between adjacent anterior-to-posterior electrode pairs along left/right temporal, left/right parasagittal, midline, and basal temporal chains (Figure~\ref{fig:montage}):
 \begin{equation}

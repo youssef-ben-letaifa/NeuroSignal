@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import mne
 import numpy as np
 from matplotlib import patches
+from PIL import Image
 from sklearn.metrics import auc, precision_recall_curve, roc_curve
 
 from neurosignal.data.edf import (
@@ -30,6 +31,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_ROOT = PROJECT_ROOT / "data" / "raw" / "chbmit_subset"
 EXPERIMENTS_DIR = PROJECT_ROOT / "data" / "experiments"
 FIGURES_DIR = PROJECT_ROOT / "paper" / "figures"
+ASSETS_DIR = FIGURES_DIR / "assets"
 
 # Approximate 2D normalized 10-20 scalp coordinates (x, y) inside unit circle
 ELECTRODES_2D: dict[str, tuple[float, float]] = {
@@ -99,35 +101,54 @@ def plot_montage_and_signal_phenomena(out_path: Path) -> Path:
     ax_wave = fig.add_subplot(gs[0, 1])
     ax_chan = fig.add_subplot(gs[1, 1])
 
-    # Panel A: 10-20 bipolar montage schematic
-    head = patches.Circle((0, 0), 1.0, fill=False, edgecolor="#222222", linewidth=1.8)
-    ax_head.add_patch(head)
-    ax_head.plot([-0.10, 0.0, 0.10], [1.0, 1.12, 1.0], color="#222222", linewidth=1.6)
-    ax_head.plot([-1.0, -1.07, -1.0], [0.12, 0.0, -0.12], color="#222222", linewidth=1.4)
-    ax_head.plot([1.0, 1.07, 1.0], [0.12, 0.0, -0.12], color="#222222", linewidth=1.4)
+    # Panel A: Realistic anatomical top-down head with 10-20 bipolar montage overlay
+    head_asset = ASSETS_DIR / "anatomical_head_topdown.png"
+    if head_asset.is_file():
+        head_img = np.asarray(Image.open(head_asset).convert("RGB"))
+        ax_head.imshow(head_img, extent=[-1.0, 1.0, -1.0, 1.0], zorder=0)
+        sx, sy, y_off = 0.50, 0.59, -0.09
+    else:
+        head = patches.Circle((0, 0), 1.0, fill=False, edgecolor="#222222", linewidth=1.8)
+        ax_head.add_patch(head)
+        ax_head.plot([-0.10, 0.0, 0.10], [1.0, 1.12, 1.0], color="#222222", linewidth=1.6)
+        ax_head.plot([-1.0, -1.07, -1.0], [0.12, 0.0, -0.12], color="#222222", linewidth=1.4)
+        ax_head.plot([1.0, 1.07, 1.0], [0.12, 0.0, -0.12], color="#222222", linewidth=1.4)
+        sx, sy, y_off = 1.0, 1.0, 0.0
+
+    def _map_xy(pt: tuple[float, float]) -> tuple[float, float]:
+        return pt[0] * sx, y_off + pt[1] * sy
 
     for a, b, color in BIPOLAR_CHAINS:
-        xa, ya = ELECTRODES_2D[a]
-        xb, yb = ELECTRODES_2D[b]
+        xa, ya = _map_xy(ELECTRODES_2D[a])
+        xb, yb = _map_xy(ELECTRODES_2D[b])
         ax_head.annotate(
             "",
             xy=(xb, yb),
             xytext=(xa, ya),
-            arrowprops={"arrowstyle": "->", "color": color, "lw": 1.3, "shrinkA": 9, "shrinkB": 9, "alpha": 0.85},
+            arrowprops={"arrowstyle": "->", "color": color, "lw": 1.6, "shrinkA": 8, "shrinkB": 8, "alpha": 0.92},
+            zorder=4,
         )
-    for name, (x, y) in ELECTRODES_2D.items():
-        ax_head.scatter(x, y, s=130, color="#ffffff", edgecolor="#222222", zorder=5, linewidth=1.1)
-        ax_head.text(x, y, name, ha="center", va="center", fontsize=6.4, fontweight="bold", zorder=6)
+    for name, raw_pt in ELECTRODES_2D.items():
+        x, y = _map_xy(raw_pt)
+        ax_head.scatter(x, y, s=165, color="#ffffff", edgecolor="#1a1a1a", zorder=5, linewidth=1.2, alpha=0.95)
+        ax_head.text(x, y, name, ha="center", va="center", fontsize=6.0, fontweight="bold", zorder=6)
 
-    ax_head.set_xlim(-1.18, 1.18)
-    ax_head.set_ylim(-1.12, 1.22)
+    if head_asset.is_file():
+        ax_head.set_xlim(-0.72, 0.72)
+        ax_head.set_ylim(-0.82, 0.80)
+        caption_y = -0.78
+    else:
+        ax_head.set_xlim(-1.18, 1.18)
+        ax_head.set_ylim(-1.12, 1.22)
+        caption_y = -1.08
     ax_head.set_aspect("equal")
     ax_head.axis("off")
     ax_head.set_title("A. CHB-MIT 10-20 longitudinal bipolar montage ($V_{A-B}=V_A-V_B$)", fontsize=10.5)
     ax_head.text(
-        0.0, -1.08,
+        0.0, caption_y,
         "Blue/orange: temporal chains | Green/red: parasagittal | Purple: midline | Brown: basal",
-        ha="center", va="center", fontsize=7.6, color="#333333",
+        ha="center", va="center", fontsize=7.6, color="#222222",
+        bbox={"facecolor": "white", "alpha": 0.85, "edgecolor": "none", "pad": 1.5},
     )
 
     # Panel B: Real CHB-MIT signal morphology comparison + '.' dummy artifact
@@ -549,8 +570,70 @@ def plot_feature_separability_and_failure_cases(out_path: Path) -> Path:
     return out_path
 
 
+def plot_neurobiology_and_acquisition(out_path: Path) -> Path:
+    vol_path = ASSETS_DIR / "volume_conduction_base.png"
+    hw_path = ASSETS_DIR / "eeg_hardware_base.png"
+    if not vol_path.is_file() or not hw_path.is_file():
+        raise FileNotFoundError("Missing anatomical/hardware base assets under paper/figures/assets/")
+    vol_img = np.asarray(Image.open(vol_path).convert("RGB"))
+    hw_img = np.asarray(Image.open(hw_path).convert("RGB"))
+
+    fig, (ax_vol, ax_hw) = plt.subplots(1, 2, figsize=(13.8, 5.4), constrained_layout=True)
+
+    ax_vol.imshow(vol_img)
+    ax_vol.axis("off")
+    ax_vol.set_title("A. Cortical volume conduction & differential bipolar derivation", fontsize=10.5, pad=10)
+    vh, vw = vol_img.shape[:2]
+    vol_callouts = [
+        ("Differential amplifier\n$V_{A-B} = V_A - V_B$", (0.58 * vw, 0.17 * vh), (0.08 * vw, 0.10 * vh)),
+        ("Scalp gold-cup\nelectrodes + gel", (0.31 * vw, 0.50 * vh), (0.03 * vw, 0.30 * vh)),
+        ("Skull diploë\n(spatial smoothing)", (0.87 * vw, 0.65 * vh), (0.69 * vw, 0.38 * vh)),
+        ("Meninges & CSF", (0.18 * vw, 0.72 * vh), (0.02 * vw, 0.52 * vh)),
+        ("Cortical pyramidal\nneuronal dipole", (0.52 * vw, 0.71 * vh), (0.58 * vw, 0.90 * vh)),
+    ]
+    for txt, xy, xytext in vol_callouts:
+        ax_vol.annotate(
+            txt, xy=xy, xytext=xytext, fontsize=7.6, fontweight="bold", color="#1a1a1a",
+            bbox={"boxstyle": "round,pad=0.22", "facecolor": "white", "alpha": 0.92, "edgecolor": "#888888"},
+            arrowprops={"arrowstyle": "->", "color": "#222222", "lw": 1.2},
+        )
+
+    hh, hw = hw_img.shape[:2]
+    # Pad hw_img top/bottom lightly with white so both panels share a 4:3 aspect ratio and aligned titles
+    target_h = round(hw * (vh / vw))
+    if target_h > hh:
+        pad_top = (target_h - hh) // 2
+        pad_bot = target_h - hh - pad_top
+        hw_img = np.pad(hw_img, ((pad_top, pad_bot), (0, 0), (0, 0)), constant_values=255)
+    else:
+        pad_top = 0
+    hh, hw = hw_img.shape[:2]
+    ax_hw.imshow(hw_img)
+    ax_hw.axis("off")
+    ax_hw.set_title("B. Clinical 10-20 scalp EEG cap, shielded leads & 256 Hz ADC", fontsize=10.5, pad=10)
+    hw_callouts = [
+        ("10-20 electrode cap\n(18 or 23 active bipolar pairs)", (0.28 * hw, pad_top + 0.24 * (hh - 2 * pad_top)), (0.44 * hw, 0.12 * hh)),
+        ("Multi-channel\nlead bundle", (0.47 * hw, pad_top + 0.75 * (hh - 2 * pad_top)), (0.36 * hw, 0.89 * hh)),
+        ("Headbox, differential amp\n& 16-bit ADC (256 Hz, uV)", (0.72 * hw, pad_top + 0.56 * (hh - 2 * pad_top)), (0.54 * hw, 0.34 * hh)),
+    ]
+    for txt, xy, xytext in hw_callouts:
+        ax_hw.annotate(
+            txt, xy=xy, xytext=xytext, fontsize=7.6, fontweight="bold", color="#1a1a1a",
+            bbox={"boxstyle": "round,pad=0.22", "facecolor": "white", "alpha": 0.92, "edgecolor": "#888888"},
+            arrowprops={"arrowstyle": "->", "color": "#222222", "lw": 1.2},
+        )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    return out_path
+
+
 def generate_all() -> dict[str, Path]:
     return {
+        "neurobiology_and_acquisition": plot_neurobiology_and_acquisition(
+            FIGURES_DIR / "neurobiology_and_acquisition.png"
+        ),
         "montage_and_signal_phenomena": plot_montage_and_signal_phenomena(
             FIGURES_DIR / "montage_and_signal_phenomena.png"
         ),
