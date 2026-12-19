@@ -8,7 +8,7 @@ Run deterministic checks and the coverage summary with `python -m pytest --cov=n
 
 For the exact environment used for this local run, install `requirements-lock.txt` and then `python -m pip install -e .`. The lock was generated from pip with the editable NeuroSignal package omitted so it contains no user-specific source path.
 
-The exact machine and software audit is saved in [ENVIRONMENT_REPORT.md](ENVIRONMENT_REPORT.md). At experiment time, each run must record Python, NeuroSignal, MNE, NumPy, SciPy, scikit-learn, Braindecode, PyTorch, OS, CPU/GPU, and thread settings.
+At experiment time, each run records Python, NeuroSignal, MNE, NumPy, SciPy, scikit-learn, Braindecode, PyTorch, OS, CPU/GPU, and thread settings in that run directory.
 
 ## Dataset reproduction
 
@@ -28,7 +28,7 @@ Run `neurosignal run-classical` after dataset verification. The manifest fixes t
 
 Each run directory under `data/experiments/` should contain the model artifact, complete window-feature table, validation and test score tables, metric JSON, split, preprocessing choices, threshold grid, environment details, and run configuration. Never manually type experiment values into a manuscript or README.
 
-After the model runs, regenerate the aggregate paper table and held-out comparison figure with `python scripts/generate_result_artifacts.py`. This reads the latest saved JSON for each model family; the case-wise CSV and plots stay under the ignored `reports/generated/results/` directory.
+After the model runs, regenerate aggregate tables and the held-out comparison figure with `python scripts/generate_result_artifacts.py`. This reads the latest saved JSON for each model family. Case-wise CSV files and working plots stay under the ignored `reports/generated/results/` directory. The README figures are the copies in `docs/figures/`.
 
 ## Model reproduction
 

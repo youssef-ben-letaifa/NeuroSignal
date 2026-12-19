@@ -1,21 +1,66 @@
 # NeuroSignal
 
-NeuroSignal is a local Python research project for inspecting scalp EEG and evaluating seizure-event detection methods. The initial pilot uses a capped 10-case CHB-MIT cohort and compares a classical time/spectral baseline, a compact temporal CNN (`CompactEEGCNN`), and a frozen pretrained `EpiNT` representation.
+NeuroSignal is research software for inspecting scalp EEG and comparing seizure-event detectors under a fixed, patient-disjoint protocol. The public pilot uses a capped 10-case subset of the [CHB-MIT Scalp EEG Database](https://doi.org/10.13026/C2K01R) (v1.0.0) and evaluates three models on the same 12-second windows:
 
-This software is for research and education. It does not diagnose epilepsy, predict future seizures, or provide a clinical alarm. A recording without a seizure annotation is labeled as unannotated background; it is not assumed to be clinically normal.
+- a classical time- and spectral-feature logistic regression baseline
+- `CompactEEGCNN`, a small temporal convolutional network trained from scratch
+- a frozen [EpiNT](https://huggingface.co/braindecode/epint-pretrained) encoder with a linear probe fit only on the training cases
 
-## Project status
+This software is for research and education. It does not diagnose epilepsy, predict future seizures, or provide a clinical alarm. A recording without a seizure annotation is labeled as unannotated background. It is not treated as clinically normal.
 
-- **Cohort acquisition and audit**: All 59 selected CHB-MIT v1.0.0 resources (20 EDFs, 24 case summaries, 5 official indexes, 10 `.seizures` sidecars) are local, checksum-verified, and EDF-header parsed under `data/raw/chbmit_subset/` (`972,286,747` bytes / `0.905513 GiB`, below the `2 GiB` cap). All 10 sidecars match the 18 summary intervals.
-- **Pretrained model gate**: `braindecode/epint-pretrained` (pinned revision `2cac9ae06e91d100bed9ff7acf0d8326dd25435b`, `76,798,069` bytes total) passed the real-EDF compatibility check on `chb02/chb02_16.edf` (`(1, 23, 3072)` microvolts to `(1, 512)` features in `0.82 s` on CPU).
-- **Channel bug fix and verified re-runs**: Fixed `neurosignal.data.edf.is_scalp_eeg_channel` to exclude `.` dummy channels (found in `chb18/chb18_29.edf`) alongside `-` dummy channels, and re-ran all three experiments cleanly (`classical_20261218T092220Z`, `epint_20261218T092952Z`, `compact_cnn_20261218T093748Z`).
-- **Results and manuscript**: Held-out pilot tables, figures, manuscript draft, cards, and release audit reports are generated from saved outputs under `data/experiments/`.
+Raw EEG, pretrained weights, experiment directories, and the local manuscript stay on the machine that runs the study. They are not part of this source repository.
 
-The current PhysioNet file indexes differ from totals still shown on the dataset overview page. See [the subset audit](docs/CHBMIT_SUBSET_SELECTION.md) and [index report](data/reports/chbmit_index_audit.json) for details.
+## Pilot at a glance
 
-## Windows setup
+| Item | Setting |
+| --- | --- |
+| Cohort | 10 CHB-MIT cases, 20 EDF recordings, 18 annotated seizure intervals |
+| Download cap | 0.91 GiB stored, hard limit 2 GiB |
+| Sampling | 256 Hz scalp EEG, microvolts, dummy channels excluded |
+| Split | Patient-disjoint 6 / 2 / 2 cases (train / validation / test), fixed before windowing |
+| Windows | Non-overlapping 12 s (3,072 samples); seizure label requires at least 50% overlap |
+| Held-out test | `chb16` and `chb18`: 5 events, 3.94 analyzable hours |
+| Interface | Local Streamlit app on loopback; files are not uploaded |
 
-Use Python 3.11 or another Python version supported by the installed MNE, PyTorch, and Braindecode releases. Use `venv` and pip; Conda is not supported.
+Held-out event metrics below are taken from the saved post-fix runs. They describe this pilot only.
+
+| Model | Run | Threshold | Events matched | Event F1 | False alarms / h | Window AUROC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Classical logistic regression | `classical_20261218T092220Z` | 0.10 | 2 / 5 | 0.182 | 3.81 | 0.917 |
+| CompactEEGCNN | `compact_cnn_20261218T093748Z` | 0.35 | 2 / 5 | 0.444 | 0.51 | 0.746 |
+| Frozen EpiNT + linear probe | `epint_20261218T092952Z` | 0.70 | 1 / 5 | 0.027 | 17.26 | 0.577 |
+
+Thresholds are chosen on the validation split. The compact model matched two events at a low false-alarm rate and also alarmed on every test window, so event F1 alone does not describe operating behavior. See [reports/release/RELEASE_NOTES.md](reports/release/RELEASE_NOTES.md).
+
+## System figures
+
+The three detectors share the same window contract and differ in how a score is produced.
+
+![Model architectures](docs/figures/model_architectures.png)
+
+Cases are assigned to train, validation, or test before any window is cut. Seizure windows are a small fraction of each split.
+
+![Cohort split](docs/figures/cohort_split.png)
+
+Windows are labeled from annotated intervals, with guard time held out of both the positive class and the false-alarm denominator. Adjacent alarms are merged into candidate events.
+
+![Windowing and event matching](docs/figures/windowing.png)
+
+Recordings are band-limited with a zero-phase FIR filter (0.5–40 Hz) and a 60 Hz notch before features or network inputs are computed.
+
+![Filtering](docs/figures/filtering.png)
+
+A verified excerpt from `chb02_16.edf` shows the bipolar montage, the pre-onset versus ictal spectrum, and the spectrogram around the annotated onset at 130 s.
+
+![Signal excerpt](docs/figures/signal_excerpt.png)
+
+On the held-out cases, event sensitivity and false alarms per analyzable background hour separate the three operating points. Case-wise sensitivity is reported separately because the two test cases do not behave alike.
+
+![Held-out comparison](docs/figures/held_out_comparison.png)
+
+## Install
+
+Use Python 3.11 or newer, `venv`, and pip. Conda is not used.
 
 ```powershell
 python -m venv .venv
@@ -24,31 +69,27 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[app,test]"
 ```
 
-`requirements-lock.txt` captures the exact pip versions used for the completed local implementation and model audit. To reproduce that Windows Python 3.11 environment, install it and then install NeuroSignal in editable mode:
+To match the environment that produced the pilot numbers, install the lockfile and then the package:
 
 ```powershell
 python -m pip install -r requirements-lock.txt
 python -m pip install -e .
 ```
 
-Install the optional pretrained-model dependencies only after reviewing [MODEL_CARD.md](MODEL_CARD.md) and [docs/MODEL_AUDIT.md](docs/MODEL_AUDIT.md):
+The compact network needs the `deep` extra (`torch`). The EpiNT probe needs the `pretrained` extra. Review [MODEL_CARD.md](MODEL_CARD.md) and [docs/MODEL_AUDIT.md](docs/MODEL_AUDIT.md) before downloading the checkpoint. The downloader pins the Hub revision it inspected and enforces a separate 512 MiB model cap.
 
 ```powershell
-python -m pip install "torch>=2.5,<3"
-python -m pip install -e ".[pretrained]"
+python -m pip install -e ".[deep,pretrained]"
 python scripts/download_epint_checkpoint.py --dry-run
 python scripts/download_epint_checkpoint.py --max-bytes 536870912
 neurosignal audit-epint
-neurosignal run-epint
 ```
 
-The checkpoint downloader reports a remote file-size estimate, enforces a separate 512 MiB model cap by default, pins the Hub commit it inspected, and records local hashes.
+Continuous integration on Windows runs Ruff, bytecode compilation, and the test suite. See [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
-The local environment audit is in [docs/ENVIRONMENT_REPORT.md](docs/ENVIRONMENT_REPORT.md). The current project `.venv` uses Python 3.11.9 and pip; no Conda environment was created.
+## Data
 
-## CHB-MIT data workflow
-
-The raw EDFs and source metadata are kept under `data/raw/chbmit_subset/` and excluded from Git.
+CHB-MIT remains under the Open Data Commons Attribution License v1.0. Cite the dataset DOI. This repository ships the subset manifest and verification reports, not the recordings.
 
 ```powershell
 python scripts/select_chbmit_subset.py
@@ -60,17 +101,17 @@ python scripts/download_chbmit_subset.py --only-edf --download-workers 4
 python scripts/verify_chbmit_subset.py --require-edf
 ```
 
-Read [DATA_CARD.md](DATA_CARD.md) and [docs/CHBMIT_SUBSET_SELECTION.md](docs/CHBMIT_SUBSET_SELECTION.md) before changing the cohort. Do not widen the subset beyond the manifest without updating the byte estimate and verifying the cap.
+Read [DATA_CARD.md](DATA_CARD.md) and [docs/CHBMIT_SUBSET_SELECTION.md](docs/CHBMIT_SUBSET_SELECTION.md) before changing the cohort. The downloader refuses to exceed 2 GiB.
 
-## Local workflows
+## Run
 
-Inspect an EDF excerpt and save its metadata and trace plot:
+Inspect a local excerpt:
 
 ```powershell
 neurosignal inspect data\raw\chbmit_subset\chb02\chb02_16.edf --start-sec 100 --duration-sec 30
 ```
 
-Run the patient-grouped experiments after all EDFs pass verification:
+Run the three patient-grouped experiments after verification, then refresh tables and figures from the saved outputs:
 
 ```powershell
 neurosignal run-classical
@@ -80,23 +121,30 @@ python scripts/generate_result_artifacts.py
 python scripts/generate_scientific_figures.py
 ```
 
-Launch the local exploration interface on loopback:
+Open the local explorer:
 
 ```powershell
 streamlit run neurosignal\app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-The app reads local files and does not upload EEG. It displays source file metadata, excerpt quality summaries, PSD/spectrogram views, summary seizure intervals, and saved experiment outputs.
+The app reads files on the machine. It shows source metadata, excerpt quality, spectra, summary seizure intervals, and saved experiment outputs.
 
-## Key documentation
+## Documentation
 
-- Research and manuscript: [paper/neurosignal_report.tex](paper/neurosignal_report.tex) (full LaTeX technical & mathematical report), [paper/manuscript.md](paper/manuscript.md), [paper/RESULTS_TABLE.md](paper/RESULTS_TABLE.md), [paper/RESEARCH_BRIEF.md](paper/RESEARCH_BRIEF.md), [paper/RELATED_WORK.md](paper/RELATED_WORK.md), [paper/references.bib](paper/references.bib)
-- Cards and reproducibility: [MODEL_CARD.md](MODEL_CARD.md), [DATA_CARD.md](DATA_CARD.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
-- Technical docs: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md), [docs/MODEL_AUDIT.md](docs/MODEL_AUDIT.md), [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
-- Release reports: [reports/release/FINAL_PROJECT_REPORT.md](reports/release/FINAL_PROJECT_REPORT.md), [reports/release/INDEPENDENT_VERIFICATION_REPORT.md](reports/release/INDEPENDENT_VERIFICATION_REPORT.md), [reports/release/RELEASE_CHECKLIST.md](reports/release/RELEASE_CHECKLIST.md)
+| Document | Contents |
+| --- | --- |
+| [MODEL_CARD.md](MODEL_CARD.md) | Models, training scope, and claim limits |
+| [DATA_CARD.md](DATA_CARD.md) | Cohort, labels, and what is not redistributed |
+| [REPRODUCIBILITY.md](REPRODUCIBILITY.md) | Environment, acquisition, and experiment commands |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Package layout and data flow |
+| [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | Split, threshold, and event metrics |
+| [docs/MODEL_AUDIT.md](docs/MODEL_AUDIT.md) | EpiNT revision, hash, and compatibility gate |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Setup and run failures |
+| [reports/release/RELEASE_NOTES.md](reports/release/RELEASE_NOTES.md) | Pilot results written for a public release |
+| [reports/release/RELEASE_CHECKLIST.md](reports/release/RELEASE_CHECKLIST.md) | What was checked before release |
 
-## Data, model, and code licenses
+## License and citation
 
-CHB-MIT is a separate resource under the Open Data Commons Attribution License v1.0. Cite the [PhysioNet dataset DOI](https://doi.org/10.13026/C2K01R) and follow its attribution requirements. The dataset and checkpoint files are not included in a source release.
+NeuroSignal source code is released under the MIT License. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Dataset terms and checkpoint terms are separate from that license.
 
-The EpiNT checkpoint is released under MIT terms by its source project; checkpoint license and provenance are separate from the CHB-MIT data terms. The NeuroSignal source license is in [LICENSE](LICENSE), and third-party notices are summarized in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+If you use this software, cite it together with the CHB-MIT dataset and, when the pretrained encoder is used, the EpiNT paper and Braindecode. A citation record is in [CITATION.cff](CITATION.cff).

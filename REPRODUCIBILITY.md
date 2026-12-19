@@ -1,11 +1,11 @@
 # Reproducibility guide
 
-The canonical environment specification, dataset acquisition sequence, and experiment tracking rules live in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) and [docs/ENVIRONMENT_REPORT.md](docs/ENVIRONMENT_REPORT.md).
+The acquisition sequence and experiment rules are also described in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
-## Tested Windows environment (no Conda)
+## Tested environment
 
-- OS: Microsoft Windows `10.0.26300` (CPU execution; AMD Ryzen 9 270, 31.26 GiB RAM, no NVIDIA CUDA device)
-- Python: `3.11.9` (`python -m venv .venv` and `pip` only; Conda is prohibited)
+- OS: Windows, CPU execution (no CUDA device in the pilot runs)
+- Python: 3.11 (`python -m venv .venv` and pip; Conda is not used)
 - Locked packages: [requirements-lock.txt](requirements-lock.txt) (`torch==2.16.0+cpu`, `braindecode==2.1.0`, `mne==1.13.2`, `numpy==2.4.6`, `scipy==1.17.1`, `scikit-learn==1.9.1`, `streamlit==1.68.0`, `pytest==8.4.2`, `ruff==0.17.8`)
 
 ## Quick verification commands (PowerShell)

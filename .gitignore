@@ -17,3 +17,9 @@ data/cache/
 data/processed/
 data/experiments/
 reports/generated/
+
+# Local manuscript and internal notes. Kept on disk, omitted from the public repository.
+paper/
+reports/internal/
+docs/ENVIRONMENT_REPORT.md
+docs/RESEARCH_GAP_AND_CONTRIBUTION.md
